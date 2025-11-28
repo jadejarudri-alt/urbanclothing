@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UrbanClothing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #faf9f6;
+            color: #232323;
+            margin: 0;
+        }
+        header {
+            background: #181818;
+            color: #fff;
+            padding: 1.2em 0 0.7em 0;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        nav {
+            background: #262626;
+            display: flex;
+            justify-content: center;
+            gap: 2em;
+            padding: 0.7em 0;
+        }
+        nav button {
+            color: #d4af37;
+            background: none;
+            border: none;
+            font-weight: 700;
+            font-size: 1.05em;
+            cursor: pointer;
+            padding: 8px 23px;
+            border-radius: 17px;
+            transition: background 0.23s, color 0.23s;
+        }
+        nav button.active, nav button:hover {
+            background: #ffd700;
+            color: #181818;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 4em 0 2.2em 0;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 0.5em;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+        }
+        .hero p {
+            font-size: 1.5em;
+            color: #ffd700;
+            background: rgba(24, 24, 24, 0.48);
+            display: inline-block;
+            padding: 0.5em 2em;
+            border-radius: 18px;
+        }
+        .cart-message {
+            position: fixed;
+            top: 2.4em;
+            right: 2em;
+            background: #232323dc;
+            color: #ffd700;
+            padding: 1em 1.7em;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1.13em;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            z-index: 900;
+        }
+        .cart-message.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 2.1em;
+            margin: 3em 8vw;
+            min-height: 250px;
+        }
+        .product-card {
+            background: #fff;
+            box-shadow: 0 4px 22px rgba(44,40,33,0.10);
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.16s;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.04);
+        }
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .product-card h3 {
+            margin: 1em 0 0.3em 0;
+            font-size: 1.14em;
+            color: #222;
+        }
+        .product-desc {
+            margin: 0 1em 0.5em 1em;
+            font-size: 0.96em;
+            color: #444;
+        }
+        .product-price {
+            color: #d4af37;
+            font-weight: 700;
+            margin: 0.4em 0 1em 0;
+        }
+        .add-cart {
+            background: #262626;
+            color: #ffd700;
+            border: none;
+            padding: 0.55em 2.3em;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-bottom: 1.2em;
+            font-weight: 700;
+            font-size: 1em;
+            transition: background .22s, color .22s;
+        }
+        .add-cart:hover {
+            background: #ffd700;
+            color: #181818;
+        }
+        footer {
+            background: #232323;
+            color: #eaeaea;
+            text-align: center;
+            padding: 1.2em 0;
+            margin-top: 2.5em;
+            letter-spacing: 2px;
+        }
+        .socials {
+            margin-top: 1em;
+        }
+        .socials a {
+            margin: 0 1em;
+            color: #ffd700;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+        @media (max-width: 700px) {
+            .products-grid { margin: 1.3em 2vw; }
+            .hero { padding: 2.5em 0 1.2em 0; }
+            .hero h1 { font-size: 2em; }
+            nav { gap: 0.7em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>UrbanClothing</h1>
+        <p>Your Destination for Urban Fashion</p>
+    </header>
+    <nav>
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="men">Men</button>
+        <button class="category-btn" data-category="women">Women</button>
+        <button class="category-btn" data-category="kids">Kids</button>
+        <button class="category-btn" data-category="accessories">Accessories</button>
+        <button class="category-btn" data-category="new">New Arrivals</button>
+        <button class="category-btn" data-category="sale">Sale</button>
+    </nav>
+    <section class="hero">
+        <h1>Style That Defines You</h1>
+        <p>Discover the latest urban trends for every body – shop new arrivals today!</p>
+    </section>
+    <div id="cartMessage" class="cart-message"></div>
+    <section id="products" class="products-grid">
+        <!-- Products loaded by JS -->
+    </section>
+    <footer>
+        &copy; 2025 UrbanClothing. All Rights Reserved.
+        <div class="socials">
+            <a href="#">Instagram</a>|
+            <a href="#">Facebook</a>|
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+    <script>
+        const products = [
+            // MEN's wear
+            {
+                name: "Oversized Hoodie",
+                desc: "Warm & trendy. Must-have for winter urban style.",
+                image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&q=80",
+                price: "₹1,399",
+                category: "men"
+            },
+            {
+                name: "Urban Denim Jacket",
+                desc: "Rugged meets cool. The classic street jacket.",
+                image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=700&q=80",
+                price: "₹2,499",
+                category: "men"
+            },
+            {
+                name: "Urban Sneakers",
+                desc: "Fresh look. Everyday performance.",
+                image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?w=700&q=80",
+                price: "₹2,299",
+                category: "men"
+            },
+            // WOMEN's wear
+            {
+                name: "Midi Summer Dress",
+                desc: "Light, breezy, and chic. Perfect for brunch or night-out.",
+                image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80",
+                price: "₹1,899",
+                category: "women"
+            },
+            {
+                name: "Trendy Crop Top",
+                desc: "Soft cotton, color pop, pairs with any denim.",
+                image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700&q=80",
+                price: "₹799",
+                category: "women"
+            },
+            {
+                name: "Oversized Blazer",
+                desc: "Bold & classy for office or party.",
+                image: "https://images.unsplash.com/photo-1517260911205-8e70c126bdf4?w=700&q=80",
+                price: "₹2,299",
+                category: "women"
+            },
+            // KIDS
+            {
+                name: "Kids Graphic Tee",
+                desc: "Playful print, soft fabric, vibrant fun style.",
+                image: "https://images.unsplash.com/photo-1469398715555-76331e5bcdcf?w=700&q=80",
+                price: "₹599",
+                category: "kids"
+            },
+            {
+                name: "Mini Joggers",
+                desc: "Comfy, durable joggers for active kids.",
+                image: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=700&q=80",
+                price: "₹649",
+                category: "kids"
+            },
+            // ACCESSORIES
+            {
+                name: "Snapback Cap",
+                desc: "Classic street look, major attitude.",
+                image: "https://images.unsplash.com/photo-1512654442040-840b3b07e428?w=700&q=80",
+                price: "₹499",
+                category: "accessories"
+            },
+            {
+                name: "Leather Satchel",
+                desc: "Handcrafted, genuine leather, all-urban style.",
+                image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=700&q=80",
+                price: "₹2,199",
+                category: "accessories"
+            },
+            // NEW ARRIVALS
+            {
+                name: "Tie-Dye Long Tee",
+                desc: "Freshest drop of the season.",
+                image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=700&q=80",
+                price: "₹749",
+                category: "new"
+            },
+            // SALE
+            {
+                name: "Ripped Jeans",
+                desc: "Classic blue, distressed finish. Sale steal!",
+                image: "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=700&q=80",
+                price: "₹1,599",
+                category: "sale"
+            }
+        ];
+
+        const productSection = document.getElementById('products');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const cartMessage = document.getElementById('cartMessage');
+
+        function showCartMessage(name) {
+            cartMessage.innerText = `"${name}" added to cart`;
+            cartMessage.classList.add('active');
+            setTimeout(() => {
+                cartMessage.classList.remove('active');
+            }, 1450);
+        }
+
+        function showProducts(category) {
+            productSection.innerHTML = '';
+            let filtered = products.filter(p => category === 'all' ? true : p.category === category);
+            if(filtered.length === 0){
+                productSection.innerHTML = '<p style="grid-column:1/-1;text-align:center;">No products found in this category.</p>';
+                return;
+            }
+            filtered.forEach(p => {
+                let card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.image}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <div class="product-desc">${p.desc}</div>
+                    <div class="product-price">${p.price}</div>
+                    <button class="add-cart">Add to Cart</button>
+                `;
+                // Add to Cart click
+                card.querySelector('.add-cart').addEventListener('click', () => {
+                    showCartMessage(p.name);
+                });
+                productSection.appendChild(card);
+            });
+        }
+
+        // Setup category button clicks
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('nav button.active').classList.remove('active');
+                btn.classList.add('active');
+                let cat = btn.getAttribute('data-category');
+                showProducts(cat);
+            });
+        });
+
+        // Initial load
+        showProducts('all');
+    </script>
+</body>
+</html>
